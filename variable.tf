@@ -8,15 +8,15 @@ variable "instance_type" {
   type        = string
 
   validation {
-        condition = contains (["t3.micro", "t3.small", "t3.medium"], var.instance_type)
-        error_message = "Instance type must be one of: t3.micro, t3.small, t3.medium."
-    }
+    condition     = contains(["t3.micro", "t3.small", "t3.medium"], var.instance_type)
+    error_message = "Instance type must be one of: t3.micro, t3.small, t3.medium."
+  }
 }
 
 variable "sg_ids" {
-    type = list 
+  type = list(any)
 }
 
 variable "tags" {
-    type = map
+  type = map(any)
 }
